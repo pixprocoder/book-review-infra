@@ -6,6 +6,12 @@ terraform {
       version = "~> 5.0"
     }
   }
+
+  backend "s3" {
+    bucket = "pixprocoder-terraform-state"
+    key    = "book_review/terraform.sfstate"
+    region = "eu-north-1"
+  }
 }
 
 provider "aws" {
@@ -63,4 +69,32 @@ resource "aws_security_group" "book_review_sg" {
 
 }
 
+## stroring to s3 bucket
+resource "aws_s3_bucket" "terraform_state" {
+  bucket = "pixprocoder-terraform-state"
 
+
+  tags = {
+    Name     = "terraform-state"
+    ManageBy = "terraform"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "terraform_sate" {
+  bucket = aws_s3_bucket.terraform_state.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "terraform_sate" {
+  bucket = aws_s3_bucket.terraform_state.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
