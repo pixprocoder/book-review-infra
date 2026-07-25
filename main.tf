@@ -86,6 +86,21 @@ resource "aws_security_group" "book_review_sg" {
 
 }
 
+# new ec2 instance create
+# resource "aws_instance" "book_review" {
+#   ami           = data.aws_ami.ubuntu.id
+#   instance_type = var.instance_type
+#
+#   vpc_security_group_ids = [aws_security_group.book_review_sg.id]
+#
+#   tags = {
+#     Name      = "${var.project_name}-server"
+#     Project   = var.project_name
+#     ManagedBy = "terraform"
+#   }
+# }
+
+
 ## stroring to s3 bucket
 resource "aws_s3_bucket" "terraform_state" {
   bucket = "pixprocoder-terraform-state"

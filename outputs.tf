@@ -21,3 +21,13 @@ output "security_group_id" {
 }
 
 
+# new instance
+# output "new_instance_id" {
+#   description = "New EC2 instance ID created by Terraform"
+#   value       = aws_instance.book_review.id
+# }
+#
+# output "new_instance_public_ip" {
+#   description = "New EC2 public IP"
+#   value       = aws_instance.book_review.public_ip
+# }

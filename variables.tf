@@ -15,3 +15,13 @@ variable "project_name" {
   type        = string
   default     = "book-review"
 }
+
+
+## new ec2 instance 
+# variable "instance_type" {
+#   description = "EC2 instance type"
+#   type        = string
+#   default     = "t3.micro"
+# }
+
+
