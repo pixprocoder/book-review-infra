@@ -1,4 +1,10 @@
-.terraform/
-terraform.tfstate
-terraform.tfstate.backup
-*.tfvars
+## terraform
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/*.tfvars
+
+
+## Ansible
+ansible/*.retry
+EOF
