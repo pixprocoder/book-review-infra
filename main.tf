@@ -9,30 +9,18 @@ terraform {
 }
 
 provider "aws" {
-  region = "eu-north-1"
+  region = var.aws_region
 }
 
 
 # Data source - fetch the existing EC@ instance by it's Elastic IP
 data "aws_instance" "book_review" {
-  instance_id = "i-014c862ad9c2b5965"
-}
-
-output "instance_id" {
-  value = data.aws_instance.book_review.id
-}
-
-output "instance_type" {
-  value = data.aws_instance.book_review.instance_type
-}
-
-output "public_ip" {
-  value = data.aws_instance.book_review.public_ip
+  instance_id = var.instance_id
 }
 
 
 resource "aws_security_group" "book_review_sg" {
-  name        = "book-review-sg"
+  name        = "${var.project_name}-sg"
   description = "Security group for book review backend"
 
   ingress {
