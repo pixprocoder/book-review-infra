@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: book-review
+  namespace: book-review
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: book-review
+  template:
+    metadata:
+      labels:
+        app: book-review
+    spec:
+      containers:
+        - name: book-review
+          image: ghcr.io/pixprocoder/book-review-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: book-review-secrets
+                  key: DATABASE_URL
