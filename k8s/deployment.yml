@@ -20,7 +20,16 @@ spec:
             - containerPort: 8080
           env:
             - name: PORT
-              value: "8080"
+              valueFrom:
+                configMapKeyRef:
+                  name: book-review-config
+                  key: PORT
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: book-review-config
+                  key: APP_ENV
+
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
